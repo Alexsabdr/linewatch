@@ -98,6 +98,16 @@ class IncidentFlowIntegrationTest {
     }
 
     @Test
+    void statsCountIncidentsByHour() throws Exception {
+        send("packer-1", "TEMPERATURE", 72);
+
+        mvc.perform(get("/api/incidents/stats"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.lastDayHourly['packer-1']", org.hamcrest.Matchers.hasSize(24)))
+                .andExpect(jsonPath("$.lastDayHourly['packer-1'][23]").value(greaterThanOrEqualTo(1)));
+    }
+
+    @Test
     void unknownIncidentIs404() throws Exception {
         mvc.perform(get("/api/incidents/999999"))
                 .andExpect(status().isNotFound())
