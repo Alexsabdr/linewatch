@@ -191,7 +191,8 @@ export class DemoBackend implements LineBackend {
   }
 
   private snapshot(): LineSnapshot {
-    const active = this.journal().filter((i) => i.status !== 'RESOLVED' && i.createdAt > recentCutoff());
+    // The diagram reflects the live process only: generated history does not light up the units.
+    const active = this.journal().filter((i) => i.status !== 'RESOLVED' && i.id > HISTORY_SIZE);
     const units = DEMO_LINE.map((unit) => {
       const worst = active.filter((i) => i.unitId === unit.id).map((i) => i.severity);
       const status: UnitStatus = worst.includes('CRITICAL') ? 'CRITICAL' : worst.length ? 'WARNING' : 'OK';
@@ -228,11 +229,6 @@ export class DemoBackend implements LineBackend {
   private emitStatus(status: ConnectionStatus) {
     this.subscribers.forEach((s) => s.onStatus(status));
   }
-}
-
-/** Old generated incidents that are still open do not light up the diagram; only the last 10 minutes do. */
-function recentCutoff(): string {
-  return new Date(Date.now() - 600_000).toISOString();
 }
 
 function conflict(incident: Incident): ApiError {

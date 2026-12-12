@@ -26,3 +26,6 @@ frontend/dist/
 # Local env
 .env
 .env.local
+
+# Local tooling
+.claude/

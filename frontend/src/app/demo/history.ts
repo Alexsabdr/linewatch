@@ -26,11 +26,10 @@ export function generateHistory(units: Unit[], count: number, now: number, seed 
     const limit = severity === 'CRITICAL' ? crit : high;
     const value = Math.round(limit * (1 + random() * 0.06) * 10) / 10;
 
-    const recent = age < DAY_MS;
     const roll = random();
-    const status = !recent || roll < 0.6 ? 'RESOLVED' : roll < 0.8 ? 'ACKNOWLEDGED' : 'OPEN';
+    const status = age < 6 * 3_600_000 && roll < 0.25 ? 'ACKNOWLEDGED' : 'RESOLVED';
     const ackDelay = 20_000 + random() * 300_000;
-    const acknowledged = status !== 'OPEN' && random() < 0.85;
+    const acknowledged = status === 'ACKNOWLEDGED' || random() < 0.85;
 
     incidents.push({
       id: count - i,
@@ -47,10 +46,24 @@ export function generateHistory(units: Unit[], count: number, now: number, seed 
       acknowledgedAt: acknowledged ? new Date(createdAt + ackDelay).toISOString() : null,
       acknowledgedBy: acknowledged ? OPERATORS[Math.floor(random() * OPERATORS.length)] : null,
       resolvedAt: status === 'RESOLVED' ? new Date(createdAt + ackDelay + random() * 900_000).toISOString() : null,
-      version: status === 'OPEN' ? 0 : status === 'ACKNOWLEDGED' ? 1 : 2,
+      version: status === 'ACKNOWLEDGED' ? 1 : 2,
     });
   }
-  return incidents.sort((a, b) => b.createdAt.localeCompare(a.createdAt) || b.id - a.id);
+  incidents.sort((a, b) => b.createdAt.localeCompare(a.createdAt) || b.id - a.id);
+  // A handful of the newest ones are still waiting for the operator, as on a real shift.
+  incidents.slice(0, OPEN_COUNT).forEach((incident, i) => {
+    if (i % 2 === 0)
+      incidents[i] = {
+        ...incident,
+        status: 'OPEN',
+        acknowledgedAt: null,
+        acknowledgedBy: null,
+        resolvedAt: null,
+        version: 0,
+      };
+  });
+  return incidents;
 }
 
+const OPEN_COUNT = 12;
 const OPERATORS = ['Смирнов А.', 'Козлова Е.', 'Галиев Р.', 'Петров Д.', 'Хабибуллина Л.'];
