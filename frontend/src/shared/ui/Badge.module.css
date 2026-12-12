@@ -1,0 +1,53 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.neutral {
+  color: var(--ok);
+  border-color: var(--border);
+}
+
+.muted {
+  color: var(--offline);
+  border-color: var(--border);
+}
+
+.warning {
+  color: var(--warning);
+  background: var(--warning-bg);
+}
+
+.danger {
+  color: var(--danger);
+  background: var(--danger-bg);
+}
+
+.danger .dot {
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+.accent {
+  color: var(--accent);
+  border-color: var(--border);
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
