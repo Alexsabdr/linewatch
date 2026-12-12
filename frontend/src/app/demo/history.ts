@@ -17,7 +17,7 @@ export function generateHistory(units: Unit[], count: number, now: number, seed 
 
   for (let i = 0; i < count; i++) {
     // Squaring the random value packs more incidents into recent days, like a real growing journal.
-    const age = Math.floor(random() ** 1.6 * span) + 60_000;
+    const age = Math.floor(random() ** 1.15 * span) + 120_000;
     const createdAt = now - age;
     // The press is the troublemaker of this line: a third of all incidents come from it.
     const pool = random() < 0.33 ? pressChannels : channels;
