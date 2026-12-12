@@ -16,14 +16,14 @@
 
 .cell {
   height: 22px;
-  border-radius: 3px;
-  background: color-mix(in srgb, var(--warning) calc(var(--level) * 100%), var(--surface-2));
+
+  background: color-mix(in srgb, var(--accent) calc(var(--level) * 100%), var(--surface-2));
   transition: transform 0.12s;
 }
 
 .cell:hover {
   transform: scale(1.25);
-  outline: 1px solid var(--text-muted);
+  outline: 1px solid var(--rule);
 }
 
 .hours {

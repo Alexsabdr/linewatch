@@ -11,13 +11,13 @@
   padding: 3px;
   background: var(--surface-2);
   border: 1px solid var(--border);
-  border-radius: 9px;
+  border-radius: var(--radius);
 }
 
 .chip {
   padding: 3px 10px;
   border: 0;
-  border-radius: 6px;
+  border-radius: 2px;
   background: transparent;
   color: var(--text-muted);
   cursor: pointer;
@@ -25,18 +25,17 @@
 }
 
 .chip[aria-pressed='true'] {
-  background: var(--surface);
-  color: var(--text);
-  box-shadow: 0 0 0 1px var(--border);
+  background: var(--rule);
+  color: var(--bg);
 }
 
 .select,
 .search {
   height: 32px;
   padding: 0 10px;
-  background: var(--surface-2);
+  background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius);
 }
 
 .search {
@@ -54,6 +53,7 @@
 .kbd kbd {
   padding: 1px 5px;
   border: 1px solid var(--border);
-  border-radius: 4px;
-  font-family: inherit;
+  border-radius: 2px;
+  font-family: var(--mono);
+  font-size: 11px;
 }

@@ -11,14 +11,14 @@
   grid-template-columns: 64px 1fr auto;
   gap: 10px;
   align-items: start;
-  padding: 10px 16px;
+  padding: 10px 0;
   border-bottom: 1px solid var(--border);
   animation: enter 0.35s ease-out;
 }
 
 .time {
   color: var(--text-muted);
-  font-family: 'JetBrains Mono Variable', ui-monospace, monospace;
+  font-family: var(--mono);
   font-size: 12px;
 }
 
@@ -38,7 +38,6 @@
 @keyframes enter {
   from {
     opacity: 0;
-    transform: translateY(-6px);
-    background: var(--surface-2);
+    transform: translateY(-4px);
   }
 }
