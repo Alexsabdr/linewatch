@@ -7,13 +7,10 @@ import type { Command } from '@/features/command-palette/search';
 import { useTheme } from '@/features/theme/useTheme';
 import { Toaster } from '@/features/toasts/Toaster';
 import { isDemo } from '@/shared/config/env';
+import type { LayoutContext } from '@/shared/lib/layoutContext';
 import { Button } from '@/shared/ui';
 import { useLiveStream } from '../useLiveStream';
 import styles from './AppLayout.module.css';
-
-export interface LayoutContext {
-  theme: string;
-}
 
 function useClock(): string {
   const [now, setNow] = useState(() => new Date());

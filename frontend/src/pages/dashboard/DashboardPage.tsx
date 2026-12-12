@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useOutletContext } from 'react-router';
-import type { LayoutContext } from '@/app/layout/AppLayout';
+import type { LayoutContext } from '@/shared/lib/layoutContext';
 import { useTelemetry } from '@/entities/telemetry/store';
 import { Card } from '@/shared/ui';
 import { EventFeed } from '@/widgets/event-feed/EventFeed';
@@ -19,7 +19,10 @@ export default function DashboardPage() {
   return (
     <div className={styles.page}>
       <KpiBar />
-      <Card title="Мнемосхема линии" actions={<span className={styles.hint}>Нажмите на узел, чтобы открыть его показания</span>}>
+      <Card
+        title="Мнемосхема линии"
+        actions={<span className={styles.hint}>Нажмите на узел, чтобы открыть его показания</span>}
+      >
         <LineScheme selectedId={unitId} onSelect={setSelected} />
       </Card>
       <div className={styles.main}>

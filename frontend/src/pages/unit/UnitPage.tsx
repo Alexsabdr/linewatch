@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { Link, useOutletContext, useParams } from 'react-router';
-import type { LayoutContext } from '@/app/layout/AppLayout';
+import type { LayoutContext } from '@/shared/lib/layoutContext';
 import { useTelemetry } from '@/entities/telemetry/store';
 import { Card, Empty } from '@/shared/ui';
 import { IncidentsTable } from '@/widgets/incidents-table/IncidentsTable';

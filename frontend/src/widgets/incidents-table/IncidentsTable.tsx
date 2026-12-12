@@ -29,6 +29,8 @@ export function IncidentsTable({ filter }: { filter: IncidentFilter }) {
   const [expanded, setExpanded] = useState<number | null>(null);
   const viewport = useRef<HTMLDivElement>(null);
 
+  // TanStack Virtual returns fresh functions on every render by design; the component re-renders on scroll anyway.
+  // eslint-disable-next-line react-hooks/incompatible-library
   const virtualizer = useVirtualizer({
     count: rows.length,
     getScrollElement: () => viewport.current,
