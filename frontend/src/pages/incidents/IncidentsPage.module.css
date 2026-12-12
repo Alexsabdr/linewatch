@@ -1,0 +1,11 @@
+.page {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 16px;
+  height: calc(100vh - 56px - 52px);
+  min-height: 480px;
+}
+
+.table {
+  min-height: 0;
+}
