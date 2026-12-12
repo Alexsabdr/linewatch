@@ -1,4 +1,4 @@
-import type { Channel, MetricType, Unit, UnitType } from '../schemas';
+import type { Channel, MetricType, Unit, UnitType } from '@/shared/api/schemas';
 
 const UNIT_OF: Record<MetricType, string> = {
   TEMPERATURE: '°C',
