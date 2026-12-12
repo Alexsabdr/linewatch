@@ -21,7 +21,10 @@ export function Gauge({ label, unit, value, min, max, warn, crit, digits = 1, st
   const angle = value === undefined ? START_ANGLE : valueAngle(value, min, max);
   const zone = (from: number | null, to: number | null, className: string) =>
     from !== null && to !== null && to > from ? (
-      <path className={`${styles.zone} ${className}`} d={arcPath(C, C, R, valueAngle(from, min, max), valueAngle(to, min, max))} />
+      <path
+        className={`${styles.zone} ${className}`}
+        d={arcPath(C, C, R, valueAngle(from, min, max), valueAngle(to, min, max))}
+      />
     ) : null;
 
   return (
@@ -44,7 +47,9 @@ export function Gauge({ label, unit, value, min, max, warn, crit, digits = 1, st
       </svg>
       <figcaption>
         <div className={styles.value} aria-live="off">
-          {value === undefined ? '—' : value.toLocaleString('ru-RU', { minimumFractionDigits: digits, maximumFractionDigits: digits })}{' '}
+          {value === undefined
+            ? '—'
+            : value.toLocaleString('ru-RU', { minimumFractionDigits: digits, maximumFractionDigits: digits })}{' '}
           <small>{unit}</small>
         </div>
         <div className={styles.label}>{label}</div>
