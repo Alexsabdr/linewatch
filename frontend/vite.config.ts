@@ -19,10 +19,13 @@ export default defineConfig({
     },
   },
   build: {
+    // ECharts is a separate, cacheable chunk loaded once; its size is expected.
+    chunkSizeWarningLimit: 600,
     rollupOptions: {
       output: {
         // ECharts is the heaviest dependency: a separate chunk is cached independently of app code.
-        manualChunks: (id) => (id.includes('node_modules/echarts') || id.includes('node_modules/zrender') ? 'echarts' : undefined),
+        manualChunks: (id) =>
+          id.includes('node_modules/echarts') || id.includes('node_modules/zrender') ? 'echarts' : undefined,
       },
     },
   },
