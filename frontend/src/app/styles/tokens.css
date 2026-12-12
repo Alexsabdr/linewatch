@@ -1,0 +1,40 @@
+/* Design tokens. The dark theme is the default: control rooms are dim and screens run all day. */
+:root,
+[data-theme='dark'] {
+  --bg: #0b1120;
+  --surface: #111a2e;
+  --surface-2: #17223b;
+  --border: #22304d;
+  --text: #e2e8f0;
+  --text-muted: #8a9bb8;
+  --accent: #38bdf8;
+  --ok: #94a3b8;
+  --warning: #f59e0b;
+  --warning-bg: rgb(245 158 11 / 0.14);
+  --danger: #ef4444;
+  --danger-bg: rgb(239 68 68 / 0.16);
+  --offline: #475569;
+  --pipe: #334155;
+  --radius: 10px;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.2);
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --border: #dbe3ee;
+  --text: #0f172a;
+  --text-muted: #5b6b84;
+  --accent: #0284c7;
+  --ok: #64748b;
+  --warning: #d97706;
+  --warning-bg: rgb(217 119 6 / 0.12);
+  --danger: #dc2626;
+  --danger-bg: rgb(220 38 38 / 0.1);
+  --offline: #94a3b8;
+  --pipe: #cbd5e1;
+  --shadow: 0 1px 2px rgb(15 23 42 / 0.06), 0 8px 24px rgb(15 23 42 / 0.06);
+  color-scheme: light;
+}
