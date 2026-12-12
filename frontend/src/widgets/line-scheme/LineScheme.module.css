@@ -1,0 +1,274 @@
+.scheme {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+}
+
+/* ---- Equipment ---- */
+.metal {
+  fill: var(--surface-2);
+  stroke: var(--ok);
+  stroke-width: 1.5;
+}
+
+.metalDark {
+  fill: var(--pipe);
+  stroke: var(--ok);
+  stroke-width: 1;
+}
+
+.box {
+  fill: #a16207;
+  stroke: #713f12;
+  opacity: 0.85;
+}
+
+.blade {
+  fill: var(--ok);
+}
+
+.spoke {
+  stroke: var(--ok);
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.ovenWindow {
+  fill: #1c1917;
+}
+
+.ovenGlow {
+  fill: #f97316;
+  mix-blend-mode: screen;
+  transition: opacity 0.6s;
+}
+
+.shimmer {
+  fill: none;
+  stroke: #fdba74;
+  stroke-width: 1.4;
+  opacity: 0;
+  animation: shimmer 2.4s ease-in-out infinite;
+}
+
+.granule {
+  fill: var(--text-muted);
+  animation: fall var(--speed) linear infinite;
+}
+
+.piston {
+  animation: press var(--speed) cubic-bezier(0.6, 0, 0.4, 1) infinite;
+}
+
+.fan {
+  animation: spin var(--speed) linear infinite;
+}
+
+.roller {
+  animation: spin var(--speed) linear infinite;
+}
+
+.arm {
+  animation: pick var(--speed) ease-in-out infinite;
+}
+
+.fan,
+.piston,
+.arm {
+  transform-box: view-box;
+}
+
+.fan {
+  transform: translate(0, -56px);
+  animation-name: spinAt;
+}
+
+/* ---- Belt and products ---- */
+.belt {
+  stroke: var(--border);
+}
+
+.beltMarks {
+  stroke: var(--ok);
+  stroke-width: 2;
+  stroke-dasharray: 3 17;
+  opacity: 0.5;
+}
+
+.running .beltMarks {
+  animation: belt calc(var(--travel) / 20) linear infinite;
+}
+
+.product {
+  fill: #b45309;
+  stroke: #78350f;
+  animation: travel var(--travel) linear infinite;
+}
+
+/* ---- Station states (ISA-101: color only for abnormal) ---- */
+.station {
+  cursor: pointer;
+  outline: none;
+}
+
+.hitArea {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 1.5;
+  transition: stroke 0.2s, fill 0.2s;
+}
+
+.station:hover .hitArea,
+.station:focus-visible .hitArea {
+  stroke: var(--border);
+  fill: color-mix(in srgb, var(--surface-2) 50%, transparent);
+}
+
+.selected .hitArea {
+  stroke: var(--accent);
+}
+
+.halo {
+  fill: transparent;
+  transition: fill 0.3s;
+}
+
+.warning .halo {
+  fill: var(--warning-bg);
+}
+
+.critical .halo {
+  fill: var(--danger-bg);
+  animation: alarm 1s ease-in-out infinite;
+}
+
+.offline .metal,
+.offline .metalDark {
+  stroke-dasharray: 4 3;
+  opacity: 0.5;
+}
+
+.name {
+  fill: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.status {
+  fill: var(--text-muted);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.warning .status {
+  fill: var(--warning);
+}
+
+.critical .status {
+  fill: var(--danger);
+  font-weight: 700;
+}
+
+.value {
+  fill: var(--text);
+  font-family: 'JetBrains Mono Variable', ui-monospace, monospace;
+  font-size: 13px;
+}
+
+.unitLabel {
+  fill: var(--text-muted);
+  font-size: 11px;
+}
+
+.spark {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.3;
+  opacity: 0.8;
+}
+
+.warning .spark {
+  stroke: var(--warning);
+}
+
+.critical .spark {
+  stroke: var(--danger);
+}
+
+@keyframes travel {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(1106px);
+  }
+}
+
+@keyframes belt {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinAt {
+  from {
+    transform: translate(0, -56px) rotate(0);
+  }
+  to {
+    transform: translate(0, -56px) rotate(360deg);
+  }
+}
+
+@keyframes press {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  45%,
+  55% {
+    transform: translateY(18px);
+  }
+}
+
+@keyframes pick {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(12px);
+  }
+}
+
+@keyframes fall {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(18px);
+    opacity: 0;
+  }
+}
+
+@keyframes shimmer {
+  50% {
+    opacity: 0.7;
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes alarm {
+  50% {
+    fill: transparent;
+  }
+}
