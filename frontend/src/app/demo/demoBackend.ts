@@ -147,7 +147,13 @@ export class DemoBackend implements LineBackend {
   private check(unitId: string, channel: Channel, value: number) {
     const key = keyOf(unitId, channel.metric);
     const active = this.journal().find(
-      (i) => i.unitId === unitId && i.metric === channel.metric && i.kind === 'THRESHOLD' && i.status !== 'RESOLVED',
+      // Only incidents of the live process are tracked; generated history waits for the operator.
+      (i) =>
+        i.id > HISTORY_SIZE &&
+        i.unitId === unitId &&
+        i.metric === channel.metric &&
+        i.kind === 'THRESHOLD' &&
+        i.status !== 'RESOLVED',
     );
     const violation = evaluate(channel, value);
     if (violation) {
