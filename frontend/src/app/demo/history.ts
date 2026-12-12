@@ -12,13 +12,16 @@ export function generateHistory(units: Unit[], count: number, now: number, seed 
   const random = seededRandom(seed);
   const channels = units.flatMap((u) => u.channels.map((c) => ({ unit: u, channel: c })));
   const span = 90 * DAY_MS;
+  const pressChannels = channels.filter((c) => c.unit.type === 'PRESS');
   const incidents: Incident[] = [];
 
   for (let i = 0; i < count; i++) {
     // Squaring the random value packs more incidents into recent days, like a real growing journal.
     const age = Math.floor(random() ** 1.6 * span) + 60_000;
     const createdAt = now - age;
-    const { unit, channel } = channels[Math.floor(random() * channels.length)];
+    // The press is the troublemaker of this line: a third of all incidents come from it.
+    const pool = random() < 0.33 ? pressChannels : channels;
+    const { unit, channel } = pool[Math.floor(random() * pool.length)];
     const severity: Severity = random() < 0.78 ? 'WARNING' : 'CRITICAL';
     const anomaly = random() < 0.12;
     const high = channel.warnHigh ?? channel.nominal * 1.3;

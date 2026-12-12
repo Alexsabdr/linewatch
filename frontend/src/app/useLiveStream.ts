@@ -23,6 +23,11 @@ export function useLiveStream(): void {
           .catch(() => undefined);
       }
     }
+    // The event feed starts with the latest journal entries, not empty.
+    void backend()
+      .getIncidents({}, 0, 15)
+      .then((page) => [...page.items].reverse().forEach(store.applyIncident))
+      .catch(() => undefined);
     void backend()
       .getState()
       .then(store.applySnapshot)

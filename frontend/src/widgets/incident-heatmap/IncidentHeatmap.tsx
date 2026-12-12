@@ -21,7 +21,12 @@ export function IncidentHeatmap() {
   if (stats.isError) return <ErrorState error={stats.error} />;
 
   const hourly = stats.data.lastDayHourly;
-  const max = Math.max(1, ...Object.values(hourly).flat());
+  // Levels are relative to the busiest and the quietest hour, so differences stand out even
+  // when every unit has some incidents every hour.
+  const counts = Object.values(hourly).flat();
+  const max = Math.max(1, ...counts);
+  const min = counts.length ? Math.min(...counts) : 0;
+  const level = (count: number) => (count === 0 ? 0 : 0.12 + (0.88 * (count - min)) / (max - min || 1));
   const nowHour = new Date().getHours();
   const hourLabel = (bucket: number) => (nowHour - 23 + bucket + 24) % 24;
 
@@ -37,7 +42,7 @@ export function IncidentHeatmap() {
               key={bucket}
               role="cell"
               className={styles.cell}
-              style={{ '--level': Math.sqrt(count / max) } as CSSProperties}
+              style={{ '--level': level(count) } as CSSProperties}
               title={`${unit.name}, ${hourLabel(bucket)}:00 — инцидентов: ${count}`}
             />
           ))}
