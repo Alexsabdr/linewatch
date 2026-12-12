@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Button } from '@/shared/ui';
+import { BellIcon, BellOffIcon } from '@/shared/ui/icons';
 import { isSoundEnabled, playAlarm, setSoundEnabled } from './alarmSound';
 
 export function SoundToggle() {
@@ -10,8 +11,15 @@ export function SoundToggle() {
     if (!on) playAlarm();
   };
   return (
-    <Button variant="ghost" size="small" onClick={toggle} aria-pressed={on} title="Звуковой сигнал при аварии">
-      {on ? '🔔 Звук' : '🔕 Звук'}
+    <Button
+      variant="ghost"
+      size="small"
+      onClick={toggle}
+      aria-pressed={on}
+      aria-label="Звуковой сигнал при аварии"
+      title={on ? 'Звук аварии включён' : 'Звук аварии выключен'}
+    >
+      {on ? <BellIcon /> : <BellOffIcon />}
     </Button>
   );
 }
