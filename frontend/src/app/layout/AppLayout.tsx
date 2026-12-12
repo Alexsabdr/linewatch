@@ -9,6 +9,7 @@ import { Toaster } from '@/features/toasts/Toaster';
 import { isDemo } from '@/shared/config/env';
 import type { LayoutContext } from '@/shared/lib/layoutContext';
 import { Button } from '@/shared/ui';
+import { LogoMark, MoonIcon, SearchIcon, SunIcon } from '@/shared/ui/icons';
 import { useLiveStream } from '../useLiveStream';
 import styles from './AppLayout.module.css';
 
@@ -70,9 +71,10 @@ export function AppLayout() {
     <div className={styles.shell}>
       <header className={styles.header}>
         <div className={styles.brand}>
-          <img src={`${import.meta.env.BASE_URL}favicon.svg`} width="26" height="26" alt="" />
-          LineWatch
-          {isDemo && <span className={styles.demo}>демо</span>}
+          <LogoMark />
+          Linewatch
+          <span className={styles.site}>Линия №1 · цех обжига</span>
+          {isDemo && <span className={styles.demo}>demo</span>}
         </div>
         <nav className={styles.nav}>
           <NavLink to="/" end className={styles.link}>
@@ -84,26 +86,26 @@ export function AppLayout() {
         </nav>
         <div className={styles.tools}>
           <span className={`${styles.conn} ${connection === 'online' ? styles.online : ''}`}>
-            {connection === 'online' ? 'Онлайн' : 'Подключение…'}
+            {connection === 'online' ? 'Связь с линией' : 'Нет связи…'}
           </span>
           <span className={styles.clock}>{clock}</span>
           <Button
             variant="ghost"
             size="small"
-            className={styles.hideSmall}
+            className={`${styles.hideSmall} ${styles.search}`}
             onClick={() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true }))}
           >
-            Поиск <kbd>Ctrl K</kbd>
+            <SearchIcon /> <kbd>Ctrl K</kbd>
           </Button>
           <SoundToggle />
           <Button variant="ghost" size="small" onClick={toggle} aria-label="Сменить тему">
-            {theme === 'dark' ? '☀' : '☾'}
+            {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
           </Button>
         </div>
       </header>
       {critical.length > 0 ? (
         <div className={styles.alarm} role="alert">
-          Авария: {critical.map((u) => u.name).join(', ')}
+          {critical.map((u) => u.name).join(' · ')}
           <Button size="small" onClick={() => navigate('/incidents?status=OPEN&severity=CRITICAL')}>
             К инцидентам
           </Button>
