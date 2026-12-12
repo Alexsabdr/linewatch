@@ -117,7 +117,7 @@ function Station({ unit, state, x, selected, onSelect }: StationProps) {
       onClick={() => onSelect(unit.id)}
       onKeyDown={onKey}
     >
-      <rect x="-70" y="-120" width="140" height="262" rx="14" className={styles.hitArea} />
+      <rect x="-70" y="-120" width="140" height="262" rx="2" className={styles.hitArea} />
       <ellipse cx="0" cy="-50" rx="62" ry="58" className={styles.halo} />
       {unit.type === 'OVEN' && running && (
         <circle

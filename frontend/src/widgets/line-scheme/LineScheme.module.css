@@ -7,47 +7,49 @@
 
 /* ---- Equipment ---- */
 .metal {
-  fill: var(--surface-2);
-  stroke: var(--ok);
-  stroke-width: 1.5;
+  fill: var(--surface);
+  stroke: var(--rule);
+  stroke-width: 1.25;
 }
 
 .metalDark {
-  fill: var(--pipe);
-  stroke: var(--ok);
+  fill: var(--surface-2);
+  stroke: var(--rule);
   stroke-width: 1;
 }
 
 .box {
-  fill: #a16207;
-  stroke: #713f12;
-  opacity: 0.85;
+  fill: var(--accent);
+  stroke: var(--rule);
+  stroke-width: 0.75;
 }
 
 .blade {
-  fill: var(--ok);
+  fill: var(--surface-2);
+  stroke: var(--rule);
+  stroke-width: 1;
 }
 
 .spoke {
-  stroke: var(--ok);
-  stroke-width: 2;
+  stroke: var(--rule);
+  stroke-width: 1.25;
   transform-box: fill-box;
   transform-origin: center;
 }
 
 .ovenWindow {
-  fill: #1c1917;
+  fill: #1d1c1a;
 }
 
 .ovenGlow {
-  fill: #f97316;
+  fill: var(--accent);
   mix-blend-mode: screen;
   transition: opacity 0.6s;
 }
 
 .shimmer {
   fill: none;
-  stroke: #fdba74;
+  stroke: var(--accent);
   stroke-width: 1.4;
   opacity: 0;
   animation: shimmer 2.4s ease-in-out infinite;
@@ -81,14 +83,16 @@
 
 /* ---- Belt and products ---- */
 .belt {
-  stroke: var(--border);
+  fill: var(--surface) !important;
+  stroke: var(--rule);
+  stroke-width: 1.25;
 }
 
 .beltMarks {
-  stroke: var(--ok);
-  stroke-width: 2;
-  stroke-dasharray: 3 17;
-  opacity: 0.5;
+  stroke: var(--rule);
+  stroke-width: 1;
+  stroke-dasharray: 1 19;
+  stroke-linecap: square;
 }
 
 .running .beltMarks {
@@ -96,8 +100,9 @@
 }
 
 .product {
-  fill: #b45309;
-  stroke: #78350f;
+  fill: var(--accent);
+  stroke: var(--rule);
+  stroke-width: 0.75;
   animation: travel var(--travel) linear infinite;
 }
 
@@ -119,11 +124,14 @@
 .station:hover .hitArea,
 .station:focus-visible .hitArea {
   stroke: var(--border);
-  fill: color-mix(in srgb, var(--surface-2) 50%, transparent);
+  stroke-dasharray: 3 3;
 }
 
-.selected .hitArea {
+.selected .hitArea,
+.selected:hover .hitArea {
   stroke: var(--accent);
+  stroke-dasharray: none;
+  fill: color-mix(in srgb, var(--accent) 5%, transparent);
 }
 
 .halo {
@@ -131,13 +139,16 @@
   transition: fill 0.3s;
 }
 
-.warning .halo {
-  fill: var(--warning-bg);
+.warning .hitArea {
+  stroke: var(--warning);
+  stroke-dasharray: 6 4;
 }
 
-.critical .halo {
-  fill: var(--danger-bg);
-  animation: alarm 1s ease-in-out infinite;
+.critical .hitArea {
+  stroke: var(--danger);
+  stroke-width: 2;
+  fill: color-mix(in srgb, var(--danger) 8%, transparent);
+  animation: alarm 1s steps(1) infinite;
 }
 
 .offline .metal,
@@ -149,12 +160,13 @@
 .name {
   fill: var(--text);
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .status {
   fill: var(--text-muted);
-  font-size: 11px;
+  font-family: var(--mono);
+  font-size: 10.5px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -170,7 +182,7 @@
 
 .value {
   fill: var(--text);
-  font-family: 'JetBrains Mono Variable', ui-monospace, monospace;
+  font-family: var(--mono);
   font-size: 13px;
 }
 
@@ -181,9 +193,8 @@
 
 .spark {
   fill: none;
-  stroke: var(--accent);
-  stroke-width: 1.3;
-  opacity: 0.8;
+  stroke: var(--text-muted);
+  stroke-width: 1;
 }
 
 .warning .spark {
@@ -256,6 +267,6 @@
 
 @keyframes alarm {
   50% {
-    fill: transparent;
+    stroke-opacity: 0.25;
   }
 }
