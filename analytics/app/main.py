@@ -1,7 +1,7 @@
 import logging
 from typing import Annotated
 
-from fastapi import Depends, FastAPI, HTTPException, status
+from fastapi import Depends, FastAPI, HTTPException
 
 from app.config import Settings, get_settings
 from app.detector import AnomalyDetector
@@ -31,7 +31,7 @@ def create_app() -> FastAPI:
         # does not block the event loop for other requests.
         if len(request.values) > settings.max_points:
             raise HTTPException(
-                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                status_code=422,
                 detail=f"At most {settings.max_points} values per request",
             )
         result = detector.detect(request.values)

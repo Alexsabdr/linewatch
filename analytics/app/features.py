@@ -8,8 +8,10 @@ without per-channel training.
 import numpy as np
 from numpy.typing import NDArray
 
+Series = NDArray[np.float64]
 
-def rolling_mean_std(values: NDArray[np.float64], window: int) -> tuple[NDArray[np.float64], NDArray[np.float64]]:
+
+def rolling_mean_std(values: Series, window: int) -> tuple[Series, Series]:
     """Trailing mean and std; the first points use the shorter history that is available."""
     n = len(values)
     means = np.empty(n)
@@ -21,7 +23,7 @@ def rolling_mean_std(values: NDArray[np.float64], window: int) -> tuple[NDArray[
     return means, stds
 
 
-def robust_z_scores(values: NDArray[np.float64]) -> NDArray[np.float64]:
+def robust_z_scores(values: Series) -> Series:
     """Distance from the median in units of MAD: unlike the mean, the median is not dragged by outliers."""
     median = np.median(values)
     mad = np.median(np.abs(values - median))
@@ -30,8 +32,9 @@ def robust_z_scores(values: NDArray[np.float64]) -> NDArray[np.float64]:
     return 0.6745 * (values - median) / mad
 
 
-def build_features(values: NDArray[np.float64], window: int) -> NDArray[np.float64]:
-    """Columns: robust z-score, step from the previous point, deviation from the trailing mean, local spread."""
+def build_features(values: Series, window: int) -> Series:
+    """Columns: robust z-score, step from the previous point, deviation from the trailing mean
+    and local spread."""
     z = robust_z_scores(values)
     step = np.diff(values, prepend=values[0])
     means, stds = rolling_mean_std(values, window)
