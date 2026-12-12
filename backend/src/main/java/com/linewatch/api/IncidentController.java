@@ -5,6 +5,7 @@ import com.linewatch.incident.IncidentKind;
 import com.linewatch.incident.IncidentRepository;
 import com.linewatch.incident.IncidentService;
 import com.linewatch.incident.IncidentStatus;
+import com.linewatch.incident.IncidentStatsService;
 import com.linewatch.incident.Severity;
 import com.linewatch.telemetry.MetricType;
 import jakarta.validation.Valid;
@@ -33,8 +34,11 @@ public class IncidentController {
 
     private final IncidentRepository repository;
     private final IncidentService service;
+    private final IncidentStatsService stats;
 
-    public IncidentController(IncidentRepository repository, IncidentService service) {
+    public IncidentController(IncidentRepository repository, IncidentService service,
+                              IncidentStatsService stats) {
+        this.stats = stats;
         this.repository = repository;
         this.service = service;
     }
@@ -54,6 +58,11 @@ public class IncidentController {
         var filter = new IncidentFilter(status, severity, unitId, metric, kind, from, to, q);
         var pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "createdAt", "id"));
         return PageView.of(repository.findAll(filter.toSpecification(), pageable), IncidentView::of);
+    }
+
+    @GetMapping("/stats")
+    public IncidentStatsService.IncidentStats stats() {
+        return stats.lastDay();
     }
 
     @GetMapping("/{id}")
