@@ -1,59 +1,65 @@
+/* Readouts in a row, divided by hairlines like the fields of a title block on a drawing. */
 .bar {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-bottom: 1px solid var(--border);
 }
 
 .tile {
-  position: relative;
-  padding: 14px 16px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
+  padding: 4px 20px 18px;
+  border-left: 1px solid var(--border);
 }
 
-.tile::before {
-  content: '';
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 3px;
-  background: var(--tone, var(--border));
+.tile:first-child {
+  padding-left: 0;
+  border-left: 0;
 }
 
 .label {
   color: var(--text-muted);
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  font-size: 12.5px;
 }
 
 .value {
-  margin-top: 4px;
-  font-family: 'JetBrains Mono Variable', ui-monospace, monospace;
-  font-size: 26px;
-  font-weight: 600;
-  line-height: 1.1;
+  margin-top: 6px;
+  font-family: var(--mono);
+  font-size: 34px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.value small {
+  font-size: 14px;
+  color: var(--text-muted);
+  letter-spacing: 0;
 }
 
 .hint {
-  margin-top: 2px;
+  margin-top: 8px;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: 12.5px;
 }
 
-.warning {
-  --tone: var(--warning);
-}
-
-.danger {
-  --tone: var(--danger);
+.warning .value {
+  color: var(--warning);
 }
 
 .danger .value {
   color: var(--danger);
 }
 
-.accent {
-  --tone: var(--accent);
+.accent .value {
+  color: var(--text);
+}
+
+@media (max-width: 900px) {
+  .bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tile:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
 }

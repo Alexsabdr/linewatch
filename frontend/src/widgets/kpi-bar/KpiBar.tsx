@@ -28,7 +28,8 @@ export function KpiBar() {
       />
       <Tile
         label="Выпуск"
-        value={rate === undefined ? '—' : `${formatNumber(rate, 0)} шт/мин`}
+        value={rate === undefined ? '—' : formatNumber(rate, 0)}
+        suffix="шт/мин"
         hint={rate === undefined ? '' : `≈ ${formatNumber(rate * SHIFT_MINUTES, 0)} шт за смену`}
       />
       <Tile
@@ -50,18 +51,23 @@ export function KpiBar() {
 function Tile({
   label,
   value,
+  suffix,
   hint,
   tone,
 }: {
   label: string;
   value: string;
+  suffix?: string;
   hint: string;
   tone?: 'warning' | 'danger' | 'accent';
 }) {
   return (
     <div className={`${styles.tile} ${tone ? styles[tone] : ''}`}>
       <div className={styles.label}>{label}</div>
-      <div className={styles.value}>{value}</div>
+      <div className={styles.value}>
+        {value}
+        {suffix && <small> {suffix}</small>}
+      </div>
       <div className={styles.hint}>{hint}</div>
     </div>
   );
