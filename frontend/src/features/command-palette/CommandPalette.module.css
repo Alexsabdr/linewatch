@@ -6,17 +6,16 @@
   justify-items: center;
   align-items: start;
   padding-top: 12vh;
-  background: rgb(2 6 23 / 0.55);
-  backdrop-filter: blur(3px);
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
   animation: fade 0.12s ease-out;
 }
 
 .dialog {
   width: min(560px, calc(100vw - 32px));
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  box-shadow: 0 24px 64px rgb(0 0 0 / 0.45);
+  border: 1.5px solid var(--rule);
+  border-radius: var(--radius);
+  box-shadow: 8px 8px 0 color-mix(in srgb, var(--rule) 12%, transparent);
   overflow: hidden;
 }
 
@@ -43,13 +42,13 @@
   display: flex;
   justify-content: space-between;
   padding: 10px 12px;
-  border-radius: 8px;
+  border-radius: 2px;
   cursor: pointer;
 }
 
 .item[aria-selected='true'] {
-  background: var(--surface-2);
-  box-shadow: inset 2px 0 0 var(--accent);
+  background: var(--rule);
+  color: var(--bg);
 }
 
 .hint {

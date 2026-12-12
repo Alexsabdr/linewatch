@@ -1,7 +1,7 @@
 .stack {
   position: fixed;
-  right: 20px;
-  bottom: 20px;
+  right: 24px;
+  bottom: 24px;
   z-index: 50;
   display: grid;
   gap: 8px;
@@ -11,17 +11,22 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  min-width: 280px;
-  padding: 10px 12px 10px 16px;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
+  min-width: 300px;
+  padding: 8px 8px 8px 14px;
+  background: var(--rule);
+  color: var(--bg);
   border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  animation: rise 0.25s ease-out;
+  animation: rise 0.2s ease-out;
 }
 
 .error {
-  border-color: var(--danger);
+  background: var(--danger);
+  color: #fff;
+}
+
+.toast button {
+  color: inherit;
+  border-color: currentColor;
 }
 
 .text {
@@ -31,6 +36,6 @@
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(6px);
   }
 }
