@@ -16,15 +16,24 @@ body,
 body {
   background: var(--bg);
   color: var(--text);
-  font:
-    14px/1.45 Inter,
-    system-ui,
-    -apple-system,
-    'Segoe UI',
-    Roboto,
-    sans-serif;
-  font-variant-numeric: tabular-nums;
+  font: 14px/1.5 var(--sans);
+  font-feature-settings: 'tnum' 1;
   -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--accent);
 }
 
 button,
@@ -32,6 +41,11 @@ input,
 select {
   font: inherit;
   color: inherit;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 
 :focus-visible {

@@ -6,7 +6,7 @@ const KEY = 'linewatch.theme';
 function initialTheme(): Theme {
   const saved = localStorage.getItem(KEY);
   if (saved === 'dark' || saved === 'light') return saved;
-  return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
 
 /** Theme is applied as data-theme on <html>, so plain CSS variables switch the palette. */
