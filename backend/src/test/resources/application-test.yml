@@ -1,0 +1,13 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:linewatch;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+
+linewatch:
+  simulator:
+    enabled: false
+  analytics:
+    enabled: false
+  incidents:
+    recover-after: 2
