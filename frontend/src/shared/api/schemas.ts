@@ -69,6 +69,7 @@ export const incidentStatsSchema = z.object({
   lastDayTotal: z.number(),
   lastDayBySeverity: z.partialRecord(severitySchema, z.number()),
   lastDayByUnit: z.record(z.string(), z.number()),
+  lastDayHourly: z.record(z.string(), z.array(z.number()).length(24)),
 });
 
 export const pointSchema = z.object({ t: z.string(), v: z.number() });

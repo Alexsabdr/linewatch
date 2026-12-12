@@ -72,7 +72,11 @@ export class DemoBackend implements LineBackend {
     const lastDay = journal.filter((i) => i.createdAt >= since);
     const bySeverity: IncidentStats['lastDayBySeverity'] = {};
     const byUnit: Record<string, number> = {};
+    const hourly: Record<string, number[]> = {};
+    const sinceMs = Date.parse(since);
     for (const i of lastDay) {
+      const bucket = Math.min(23, Math.floor((Date.parse(i.createdAt) - sinceMs) / 3_600_000));
+      (hourly[i.unitId] ??= Array<number>(24).fill(0))[bucket]++;
       bySeverity[i.severity] = (bySeverity[i.severity] ?? 0) + 1;
       byUnit[i.unitId] = (byUnit[i.unitId] ?? 0) + 1;
     }
@@ -82,6 +86,7 @@ export class DemoBackend implements LineBackend {
       lastDayTotal: lastDay.length,
       lastDayBySeverity: bySeverity,
       lastDayByUnit: byUnit,
+      lastDayHourly: hourly,
     });
   };
 

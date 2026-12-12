@@ -1,0 +1,33 @@
+.grid {
+  display: grid;
+  grid-template-columns: 150px repeat(24, minmax(10px, 1fr));
+  gap: 3px;
+  align-items: center;
+  font-size: 12px;
+}
+
+.name {
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-right: 8px;
+}
+
+.cell {
+  height: 22px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--danger) calc(var(--level) * 85%), var(--surface-2));
+  transition: transform 0.12s;
+}
+
+.cell:hover {
+  transform: scale(1.25);
+  outline: 1px solid var(--text-muted);
+}
+
+.hours {
+  color: var(--text-muted);
+  font-size: 11px;
+  text-align: center;
+}
