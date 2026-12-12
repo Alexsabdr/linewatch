@@ -74,15 +74,9 @@
   animation: pick var(--speed) ease-in-out infinite;
 }
 
-.fan,
-.piston,
-.arm {
-  transform-box: view-box;
-}
-
 .fan {
-  transform: translate(0, -56px);
-  animation-name: spinAt;
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
 /* ---- Belt and products ---- */
@@ -117,7 +111,9 @@
   fill: transparent;
   stroke: transparent;
   stroke-width: 1.5;
-  transition: stroke 0.2s, fill 0.2s;
+  transition:
+    stroke 0.2s,
+    fill 0.2s;
 }
 
 .station:hover .hitArea,
@@ -216,15 +212,6 @@
 @keyframes spin {
   to {
     transform: rotate(360deg);
-  }
-}
-
-@keyframes spinAt {
-  from {
-    transform: translate(0, -56px) rotate(0);
-  }
-  to {
-    transform: translate(0, -56px) rotate(360deg);
   }
 }
 

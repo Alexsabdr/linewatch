@@ -36,8 +36,7 @@ export const useTelemetry = create<TelemetryState>()((set) => ({
 
   setUnits: (units) => set({ units: [...units].sort((a, b) => a.position - b.position) }),
 
-  seedHistory: (id, points) =>
-    set((state) => ({ history: { ...state.history, [id]: points.slice(-CHART_WINDOW) } })),
+  seedHistory: (id, points) => set((state) => ({ history: { ...state.history, [id]: points.slice(-CHART_WINDOW) } })),
 
   applySnapshot: (snapshot) =>
     set((state) => {

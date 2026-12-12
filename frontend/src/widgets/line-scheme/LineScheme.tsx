@@ -46,7 +46,15 @@ export function LineScheme({ selectedId, onSelect }: LineSchemeProps) {
       </defs>
 
       <g className={running ? styles.running : undefined} style={travel}>
-        <rect x="40" y={BELT_Y} width={VIEW_WIDTH - 80} height="16" rx="8" fill="url(#lw-belt)" className={styles.belt} />
+        <rect
+          x="40"
+          y={BELT_Y}
+          width={VIEW_WIDTH - 80}
+          height="16"
+          rx="8"
+          fill="url(#lw-belt)"
+          className={styles.belt}
+        />
         <line x1="52" x2={VIEW_WIDTH - 52} y1={BELT_Y + 8} y2={BELT_Y + 8} className={styles.beltMarks} />
         {running &&
           Array.from({ length: PRODUCTS }, (_, i) => (
@@ -112,7 +120,13 @@ function Station({ unit, state, x, selected, onSelect }: StationProps) {
       <rect x="-70" y="-120" width="140" height="262" rx="14" className={styles.hitArea} />
       <ellipse cx="0" cy="-50" rx="62" ry="58" className={styles.halo} />
       {unit.type === 'OVEN' && running && (
-        <circle cx="0" cy="-56" r="60" fill="url(#lw-glow)" style={{ opacity: Math.min(heatOf(state, unit.channels), 1.2) * 0.35 }} />
+        <circle
+          cx="0"
+          cy="-56"
+          r="60"
+          fill="url(#lw-glow)"
+          style={{ opacity: Math.min(heatOf(state, unit.channels), 1.2) * 0.35 }}
+        />
       )}
       <Glyph intensity={intensityOf(state, unit.channels)} heat={heatOf(state, unit.channels)} running={running} />
 
@@ -129,7 +143,9 @@ function Station({ unit, state, x, selected, onSelect }: StationProps) {
             <tspan className={styles.unitLabel}> {channel.unit}</tspan>
           </text>
         ))}
-        {history && <path d={sparklinePath(history.slice(-60), 96, 18)} transform="translate(-48 76)" className={styles.spark} />}
+        {history && (
+          <path d={sparklinePath(history.slice(-60), 96, 18)} transform="translate(-48 76)" className={styles.spark} />
+        )}
       </g>
     </g>
   );

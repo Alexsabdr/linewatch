@@ -7,7 +7,13 @@ const UNIT_OF: Record<MetricType, string> = {
   SPEED: 'шт/мин',
 };
 
-type Limits = [nominal: number, warnLow: number | null, warnHigh: number | null, critLow: number | null, critHigh: number | null];
+type Limits = [
+  nominal: number,
+  warnLow: number | null,
+  warnHigh: number | null,
+  critLow: number | null,
+  critHigh: number | null,
+];
 
 function channel(metric: MetricType, [nominal, warnLow, warnHigh, critLow, critHigh]: Limits): Channel {
   return { metric, unit: UNIT_OF[metric], nominal, warnLow, warnHigh, critLow, critHigh };

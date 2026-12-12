@@ -167,7 +167,10 @@ export class DemoBackend implements LineBackend {
         this.journal().unshift(incident);
         this.broadcast({ type: 'incident', change: 'OPENED', incident });
       } else if (violation.severity === 'CRITICAL' && active.severity === 'WARNING') {
-        this.replace({ ...active, severity: 'CRITICAL', message, triggerValue: value, version: active.version + 1 }, 'ESCALATED');
+        this.replace(
+          { ...active, severity: 'CRITICAL', message, triggerValue: value, version: active.version + 1 },
+          'ESCALATED',
+        );
       }
       return;
     }
@@ -175,7 +178,10 @@ export class DemoBackend implements LineBackend {
     this.normalStreak.set(key, streak);
     if (streak >= RECOVER_AFTER && active) {
       this.normalStreak.delete(key);
-      this.replace({ ...active, status: 'RESOLVED', resolvedAt: new Date().toISOString(), version: active.version + 1 }, 'RESOLVED');
+      this.replace(
+        { ...active, status: 'RESOLVED', resolvedAt: new Date().toISOString(), version: active.version + 1 },
+        'RESOLVED',
+      );
     }
   }
 

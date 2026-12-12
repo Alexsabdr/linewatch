@@ -7,6 +7,11 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 export function Button({ variant = 'default', size = 'normal', className, type = 'button', ...rest }: ButtonProps) {
-  const classes = [styles.button, variant !== 'default' && styles[variant], size === 'small' && styles.small, className];
+  const classes = [
+    styles.button,
+    variant !== 'default' && styles[variant],
+    size === 'small' && styles.small,
+    className,
+  ];
   return <button type={type} className={classes.filter(Boolean).join(' ')} {...rest} />;
 }

@@ -80,11 +80,18 @@ function Cooler({ intensity, running }: GlyphProps) {
     <g>
       <rect x="-40" y="-90" width="80" height="68" rx="8" className={styles.metal} />
       <circle cx="0" cy="-56" r="26" className={styles.metalDark} />
-      <g className={running ? styles.fan : undefined} style={speedVar(1.2, intensity)}>
-        {[0, 90, 180, 270].map((angle) => (
-          <path key={angle} d="M0 0 C 6 -8, 16 -18, 4 -22 C -2 -16, -2 -8, 0 0" transform={`rotate(${angle})`} className={styles.blade} />
-        ))}
-        <circle r="4" className={styles.metal} />
+      <g transform="translate(0 -56)">
+        <g className={running ? styles.fan : undefined} style={speedVar(1.2, intensity)}>
+          {[0, 90, 180, 270].map((angle) => (
+            <path
+              key={angle}
+              d="M0 0 C 6 -8, 16 -18, 4 -22 C -2 -16, -2 -8, 0 0"
+              transform={`rotate(${angle})`}
+              className={styles.blade}
+            />
+          ))}
+          <circle r="4" className={styles.metal} />
+        </g>
       </g>
     </g>
   );
