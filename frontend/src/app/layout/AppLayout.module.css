@@ -1,0 +1,130 @@
+.shell {
+  min-height: 100%;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0 24px;
+  height: 56px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.nav {
+  display: flex;
+  gap: 4px;
+}
+
+.link {
+  padding: 6px 12px;
+  border-radius: 8px;
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.link:hover {
+  color: var(--text);
+}
+
+.link[aria-current='page'] {
+  color: var(--text);
+  background: var(--surface-2);
+}
+
+.tools {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.clock {
+  font-family: 'JetBrains Mono Variable', ui-monospace, monospace;
+  color: var(--text-muted);
+}
+
+.conn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.conn::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--warning);
+}
+
+.online::before {
+  background: #22c55e;
+  box-shadow: 0 0 0 3px rgb(34 197 94 / 0.18);
+}
+
+.alarm {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 24px;
+  background: var(--danger);
+  color: #fff;
+  font-weight: 600;
+  animation: blink 1.6s steps(2, jump-none) infinite;
+}
+
+.alarm button {
+  margin-left: auto;
+  color: #fff;
+  background: rgb(255 255 255 / 0.15);
+  border-color: transparent;
+}
+
+.main {
+  padding: 20px 24px 32px;
+  min-width: 0;
+}
+
+.demo {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+@keyframes blink {
+  50% {
+    background: color-mix(in srgb, var(--danger) 78%, #000);
+  }
+}
+
+@media (max-width: 760px) {
+  .header {
+    gap: 12px;
+    padding: 0 12px;
+  }
+
+  .clock,
+  .hideSmall {
+    display: none;
+  }
+}

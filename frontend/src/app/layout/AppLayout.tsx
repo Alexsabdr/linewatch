@@ -1,0 +1,124 @@
+import { useEffect, useMemo, useState } from 'react';
+import { NavLink, Outlet, useNavigate } from 'react-router';
+import { useTelemetry } from '@/entities/telemetry/store';
+import { SoundToggle } from '@/features/alarm-sound/SoundToggle';
+import { CommandPalette } from '@/features/command-palette/CommandPalette';
+import type { Command } from '@/features/command-palette/search';
+import { useTheme } from '@/features/theme/useTheme';
+import { Toaster } from '@/features/toasts/Toaster';
+import { isDemo } from '@/shared/config/env';
+import { Button } from '@/shared/ui';
+import { useLiveStream } from '../useLiveStream';
+import styles from './AppLayout.module.css';
+
+export interface LayoutContext {
+  theme: string;
+}
+
+function useClock(): string {
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const timer = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(timer);
+  }, []);
+  return now.toLocaleTimeString('ru-RU');
+}
+
+export function AppLayout() {
+  useLiveStream();
+  const { theme, toggle } = useTheme();
+  const navigate = useNavigate();
+  const clock = useClock();
+  const connection = useTelemetry((s) => s.connection);
+  const units = useTelemetry((s) => s.units);
+  const snapshot = useTelemetry((s) => s.snapshot);
+  const critical = units.filter((u) => snapshot?.units.find((s) => s.unitId === u.id)?.status === 'CRITICAL');
+
+  const commands = useMemo<Command[]>(
+    () => [
+      {
+        id: 'dashboard',
+        title: 'Обзор линии',
+        hint: 'страница',
+        keywords: 'главная мнемосхема',
+        run: () => navigate('/'),
+      },
+      {
+        id: 'journal',
+        title: 'Журнал инцидентов',
+        hint: 'страница',
+        keywords: 'события аварии',
+        run: () => navigate('/incidents'),
+      },
+      {
+        id: 'open-critical',
+        title: 'Новые аварии',
+        hint: 'фильтр',
+        keywords: 'critical открытые',
+        run: () => navigate('/incidents?status=OPEN&severity=CRITICAL'),
+      },
+      { id: 'theme', title: theme === 'dark' ? 'Светлая тема' : 'Тёмная тема', hint: 'вид', run: toggle },
+      ...units.map((u) => ({
+        id: `unit-${u.id}`,
+        title: u.name,
+        hint: 'узел',
+        keywords: u.id,
+        run: () => navigate(`/units/${u.id}`),
+      })),
+    ],
+    [navigate, theme, toggle, units],
+  );
+
+  return (
+    <div className={styles.shell}>
+      <header className={styles.header}>
+        <div className={styles.brand}>
+          <img src={`${import.meta.env.BASE_URL}favicon.svg`} width="26" height="26" alt="" />
+          LineWatch
+          {isDemo && <span className={styles.demo}>демо</span>}
+        </div>
+        <nav className={styles.nav}>
+          <NavLink to="/" end className={styles.link}>
+            Обзор
+          </NavLink>
+          <NavLink to="/incidents" className={styles.link}>
+            Журнал
+          </NavLink>
+        </nav>
+        <div className={styles.tools}>
+          <span className={`${styles.conn} ${connection === 'online' ? styles.online : ''}`}>
+            {connection === 'online' ? 'Онлайн' : 'Подключение…'}
+          </span>
+          <span className={styles.clock}>{clock}</span>
+          <Button
+            variant="ghost"
+            size="small"
+            className={styles.hideSmall}
+            onClick={() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true }))}
+          >
+            Поиск <kbd>Ctrl K</kbd>
+          </Button>
+          <SoundToggle />
+          <Button variant="ghost" size="small" onClick={toggle} aria-label="Сменить тему">
+            {theme === 'dark' ? '☀' : '☾'}
+          </Button>
+        </div>
+      </header>
+      {critical.length > 0 ? (
+        <div className={styles.alarm} role="alert">
+          Авария: {critical.map((u) => u.name).join(', ')}
+          <Button size="small" onClick={() => navigate('/incidents?status=OPEN&severity=CRITICAL')}>
+            К инцидентам
+          </Button>
+        </div>
+      ) : (
+        <div />
+      )}
+      <main className={styles.main}>
+        <Outlet context={{ theme } satisfies LayoutContext} />
+      </main>
+      <CommandPalette commands={commands} />
+      <Toaster />
+    </div>
+  );
+}
