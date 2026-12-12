@@ -45,10 +45,6 @@ class ThresholdEvaluatorTest {
     void describesViolationForOperator() {
         var violation = evaluator.evaluate(pressure, 215.25).orElseThrow();
         assertThat(violation.describe(MetricType.PRESSURE, 215.25))
-                .isEqualTo("Давление 215,3 бар выше порога 210,0".replace(',', decimalSeparator()));
-    }
-
-    private static char decimalSeparator() {
-        return new java.text.DecimalFormatSymbols().getDecimalSeparator();
+                .isEqualTo("Давление 215,3 бар выше порога 210,0");
     }
 }

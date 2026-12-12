@@ -2,6 +2,7 @@ package com.linewatch.telemetry;
 
 import com.linewatch.incident.Severity;
 import com.linewatch.unit.MetricChannel;
+import java.util.Locale;
 import java.util.Optional;
 import org.springframework.stereotype.Component;
 
@@ -37,9 +38,11 @@ public class ThresholdEvaluator {
 
     public record Violation(Severity severity, Direction direction, double limit) {
 
+        private static final Locale RU = Locale.forLanguageTag("ru");
+
         public String describe(MetricType metric, double value) {
             String sign = direction == Direction.HIGH ? "выше" : "ниже";
-            return "%s %.1f %s %s порога %.1f".formatted(label(metric), value, metric.unit(), sign, limit);
+            return String.format(RU, "%s %.1f %s %s порога %.1f", label(metric), value, metric.unit(), sign, limit);
         }
 
         private static String label(MetricType metric) {

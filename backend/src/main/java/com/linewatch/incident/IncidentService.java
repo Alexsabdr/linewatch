@@ -4,6 +4,7 @@ import com.linewatch.incident.IncidentChangedEvent.Change;
 import com.linewatch.telemetry.ChannelKey;
 import com.linewatch.telemetry.ThresholdEvaluator.Violation;
 import java.time.Clock;
+import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import org.springframework.beans.factory.annotation.Value;
@@ -69,7 +70,7 @@ public class IncidentService {
         boolean alreadyActive = incidents.findFirstByUnitIdAndMetricAndKindAndStatusNot(
                 channel.unitId(), channel.metric(), IncidentKind.ANOMALY, IncidentStatus.RESOLVED).isPresent();
         if (!alreadyActive) {
-            String message = "Нетипичное поведение сигнала (оценка аномальности %.2f)".formatted(score);
+            String message = String.format(Locale.forLanguageTag("ru"), "Нетипичное поведение сигнала (оценка аномальности %.2f)", score);
             open(channel, IncidentKind.ANOMALY, Severity.WARNING, message, value);
         }
     }
