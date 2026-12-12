@@ -18,11 +18,11 @@ public class ReadingHistoryRepository {
 
     public List<Reading> find(ChannelKey channel, Instant from, Instant to, int limit) {
         return jdbc.query("""
-                        SELECT value, recorded_at FROM readings
+                        SELECT reading, recorded_at FROM readings
                         WHERE unit_id = ? AND metric = ? AND recorded_at >= ? AND recorded_at < ?
                         ORDER BY recorded_at
                         LIMIT ?""",
-                (rs, i) -> new Reading(channel.unitId(), channel.metric(), rs.getDouble("value"),
+                (rs, i) -> new Reading(channel.unitId(), channel.metric(), rs.getDouble("reading"),
                         rs.getTimestamp("recorded_at").toInstant()),
                 channel.unitId(), channel.metric().name(), Timestamp.from(from), Timestamp.from(to), limit);
     }

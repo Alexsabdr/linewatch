@@ -20,7 +20,7 @@ public class ReadingWriter {
 
     private static final Logger log = LoggerFactory.getLogger(ReadingWriter.class);
     private static final String INSERT =
-            "INSERT INTO readings (unit_id, metric, value, recorded_at) VALUES (?, ?, ?, ?)";
+            "INSERT INTO readings (unit_id, metric, reading, recorded_at) VALUES (?, ?, ?, ?)";
 
     private final JdbcTemplate jdbc;
     private final int batchSize;
