@@ -7,7 +7,10 @@ const incident = (version: number, status: Incident['status'] = 'OPEN') => ({ id
 
 function clientWith(items: Incident[]) {
   const client = new QueryClient();
-  client.setQueryData(['incidents', {}], { pages: [{ items, page: 0, size: 50, total: items.length }], pageParams: [0] });
+  client.setQueryData(['incidents', {}], {
+    pages: [{ items, page: 0, size: 50, total: items.length }],
+    pageParams: [0],
+  });
   return client;
 }
 
