@@ -28,7 +28,10 @@ export function useIncidentActions() {
       } catch (error) {
         restoreIncidents(client, snapshot);
         const conflict = error instanceof ApiError && error.isConflict;
-        show({ tone: 'error', text: conflict ? 'Инцидент уже изменён другим оператором' : `Ошибка: ${String((error as Error).message)}` });
+        show({
+          tone: 'error',
+          text: conflict ? 'Инцидент уже изменён другим оператором' : `Ошибка: ${String((error as Error).message)}`,
+        });
         if (conflict) void client.invalidateQueries({ queryKey: ['incidents'] });
       }
     },
@@ -53,7 +56,11 @@ export function useIncidentActions() {
       patchIncident(client, { ...current, status: 'RESOLVED', resolvedAt: new Date().toISOString() });
       const timer = setTimeout(() => {
         pendingResolves.current.delete(id);
-        void run(id, (i) => i, () => backend().resolve(id));
+        void run(
+          id,
+          (i) => i,
+          () => backend().resolve(id),
+        );
       }, UNDO_WINDOW_MS);
       pendingResolves.current.set(id, timer);
       show(

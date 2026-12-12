@@ -10,8 +10,6 @@ import {
   type Severity,
 } from '@/shared/api/schemas';
 
-const DEFAULT_STATUSES: IncidentStatus[] = [];
-
 /**
  * Filters live in the URL: a filtered journal can be bookmarked or sent to a colleague, and the
  * back button works as expected. Invalid values from a hand-edited URL are ignored.
@@ -20,10 +18,13 @@ export function useIncidentFilter() {
   const [params, setParams] = useSearchParams();
 
   const filter = useMemo<IncidentFilter>(() => {
-    const list = <T,>(key: string, parse: (v: string) => T | undefined) =>
-      params.getAll(key).map(parse).filter((v): v is T => v !== undefined);
+    const list = <T>(key: string, parse: (v: string) => T | undefined) =>
+      params
+        .getAll(key)
+        .map(parse)
+        .filter((v): v is T => v !== undefined);
     return {
-      statuses: list('status', (v) => incidentStatusSchema.safeParse(v).data) ?? DEFAULT_STATUSES,
+      statuses: list<IncidentStatus>('status', (v) => incidentStatusSchema.safeParse(v).data),
       severities: list<Severity>('severity', (v) => severitySchema.safeParse(v).data),
       unitId: params.get('unit') ?? undefined,
       metric: metricTypeSchema.safeParse(params.get('metric')).data,
