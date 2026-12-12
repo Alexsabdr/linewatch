@@ -1,7 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { useEffect } from 'react';
 import { patchIncident } from '@/entities/incident/cache';
-import { useTelemetry } from '@/entities/telemetry/store';
+import { channelId, useTelemetry } from '@/entities/telemetry/store';
 import { playAlarm } from '@/features/alarm-sound/alarmSound';
 import { backend } from '@/shared/api';
 
@@ -14,6 +14,15 @@ export function useLiveStream(): void {
 
   useEffect(() => {
     const store = useTelemetry.getState();
+    // Sparklines and charts start with the recent window instead of filling up from empty.
+    for (const unit of store.units) {
+      for (const channel of unit.channels) {
+        void backend()
+          .getRecent(unit.id, channel.metric)
+          .then((points) => store.seedHistory(channelId(unit.id, channel.metric), points))
+          .catch(() => undefined);
+      }
+    }
     void backend()
       .getState()
       .then(store.applySnapshot)
