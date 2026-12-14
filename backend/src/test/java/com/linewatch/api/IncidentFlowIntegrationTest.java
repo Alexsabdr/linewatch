@@ -13,11 +13,17 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 
-/** The whole path: a reading above the limit opens an incident, an operator acknowledges and closes it. */
+/**
+ * The whole path: a reading above the limit opens an incident, an operator acknowledges and closes it.
+ * These tests leave readings and incidents behind, so the shared context is thrown away afterwards:
+ * otherwise a class that runs later sees a line that is no longer silent.
+ */
 @SpringBootTest
+@DirtiesContext
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
 class IncidentFlowIntegrationTest {
